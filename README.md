@@ -33,7 +33,7 @@ Optional sign-in setup: in **Authentication → Users**, use **Add user** to cre
 
 ## Deploy to Cloudflare Pages (free tier)
 
-Push this project to GitHub, then create a Cloudflare Pages project using **Connect to Git**. Select the repository and set build command to `npm run build`, build output directory to `dist`, and root directory to `/` (the repository root contains this README and `package.json`). Add `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` under **Settings → Environment variables** for Production, then deploy. `public/_redirects` enables SPA routes on refresh. The app's public links use the deployed Pages hostname automatically.
+Push this project to GitHub, then create a Cloudflare Pages project using **Connect to Git**. Select the repository and set build command to `npm run build`, build output directory to `dist`, and root directory to `/` (the repository root contains this README and `package.json`). Add `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` under **Settings → Environment variables** for Production, then deploy. With no `404.html` file, Pages serves the SPA entry point for deep links such as `/s/:token`. The app's public links use the deployed Pages hostname automatically.
 
 For local checks:
 
