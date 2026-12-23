@@ -48,6 +48,7 @@ create policy "owners read their folders" on public.share_folders for select to 
 create policy "owners delete their folders" on public.share_folders for delete to authenticated using(owner_id=auth.uid());
 create policy "owners read their folder items" on public.folder_items for select to authenticated using(exists(select 1 from public.share_folders f where f.id=folder_id and f.owner_id=auth.uid()));
 create policy "owners delete their folder items" on public.folder_items for delete to authenticated using(exists(select 1 from public.share_folders f where f.id=folder_id and f.owner_id=auth.uid()));
+grant select, insert, delete on table public.share_folders,public.folder_items,public.pending_share_folders,public.pending_share_uploads to service_role;
 insert into storage.buckets(id,name,public,file_size_limit) values('shares','shares',false,52428800) on conflict(id) do update set public=false,file_size_limit=52428800;
 create policy "owners read their private share files" on storage.objects for select to authenticated using(bucket_id='shares' and (storage.foldername(name))[1]=auth.uid()::text);
 create policy "owners upload their private share files" on storage.objects for insert to authenticated with check(bucket_id='shares' and (storage.foldername(name))[1]=auth.uid()::text);

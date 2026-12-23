@@ -5,7 +5,7 @@ A glassmorphism folder for sharing text, links, photos, video, audio, and files 
 ## Supabase setup (free tier)
 
 1. Create a project at [supabase.com](https://supabase.com). Save the database password somewhere private.
-2. In the project dashboard, open **SQL Editor**, create a query, paste the contents of [`supabase/migrations/20261223000000_shares.sql`](supabase/migrations/20261223000000_shares.sql), and run it. This creates the tables, private storage bucket, and owner-only RLS policies.
+2. In the project dashboard, open **SQL Editor** and run the SQL files in `supabase/migrations` in timestamp order. If you already ran the first migration, run only [`supabase/migrations/20261223000001_service_role_table_grants.sql`](supabase/migrations/20261223000001_service_role_table_grants.sql) now. It grants the server-only `service_role` the table operations used by `get-share`; the owner RLS policies stay enabled.
 3. Install the [Supabase CLI](https://supabase.com/docs/guides/cli), then from this project folder run:
 
    ```sh
